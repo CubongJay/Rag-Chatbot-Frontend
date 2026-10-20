@@ -62,7 +62,7 @@ export async function uploadFileApi(file: File, sessionId: string): Promise<Uplo
         const formData = new FormData();
         formData.append("file", file);
         
-        const response = await axiosClient.post<UploadFileResponseApi>(`/rag-context/documents/upload/?session_id=${sessionId}`, formData, {headers: {"Content-Type": "multipart/form-data"}});
+        const response = await axiosClient.post<UploadFileResponseApi>(`/rag-context/documents/upload?session_id=${sessionId}`, formData, {headers: {"Content-Type": "multipart/form-data"}});
         return mapUploadFileResponse(response.data);
     }
     catch(error)
@@ -78,7 +78,7 @@ export async function uploadFileApi(file: File, sessionId: string): Promise<Uplo
 export async function getDocumentStatusApi(documentId: string): Promise<DocumentStatusResponse>{
     try
     {
-        const response = await axiosClient.get<DocumentStatusResponseApi>(`/rag-context/documents/status/${documentId}`)
+        const response = await axiosClient.get<DocumentStatusResponseApi>(`/rag-context/documents/status/${documentId}`);
         return mapDocumentStatusResponse(response.data);
     }
     catch(error)

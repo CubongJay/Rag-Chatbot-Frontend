@@ -9,10 +9,40 @@ export interface MessageResponse {
   sessionId: UUID;
   sender: string;
   content: string;
-  messagType: MessageType;
+  messageType: MessageType;
   timestamp: number;
   createdAt: Date;
   updatedAt: Date;
+}
+
+export interface MessageResponseApi {
+  id: UUID;
+  session_id: UUID;
+  sender: string;
+  content: string;
+  message_type: MessageType;
+  time_stamp: number;
+  created_at: string;
+  updated_at: string;
+
+}
+
+
+export interface PaginationMetaApi {
+    page: number;
+    size: number;
+    total: number;
+    pages: number;
+}
+
+export interface PaginatedMessagesApi {
+    items: MessageResponseApi[];
+    pagination: PaginationMetaApi;
+}
+
+export interface PaginatedMessages {
+    items: MessageResponse[];
+    pagination: PaginationMetaApi;
 }
 
 export interface CreateMessageRequest {

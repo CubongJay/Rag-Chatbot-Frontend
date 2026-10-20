@@ -3,8 +3,10 @@ import { axiosClient } from "./axiosClient";
 import type {
   CreateMessageRequest,
   MessagePairResponse,
+  PaginatedMessagesApi,
+  PaginatedMessages
 } from "../models/message";
-import { toMessagePairResponse } from "../mappers/message.mapper";
+import { toMessagePairResponse, toMessage } from "../mappers/message.mapper";
 
 export async function createMessageApi(
   sessionId: string,
@@ -25,13 +27,19 @@ export async function createMessageApi(
 }
 
 export async function getMessagesApi(
-  sessionId: string
-): Promise<MessagePairResponse> {
+  sessionId: string,
+  page: number = 1,
+  size: number = 10
+): Promise<PaginatedMessages> {
   try {
-    const response = await axiosClient.get<MessagePairResponse>(
-      `/sessions/${sessionId}/messages/`
+    const response = await axiosClient.get<PaginatedMessagesApi>(
+      `/sessions/${sessionId}/messages/`,
+      {params: {page, size}}
     );
-    return response.data;
+    return {
+      items:  response.data.items.map(toMessage),
+      pagination: response.data.pagination,
+    }
   } catch (error) {
     if (axios.isAxiosError(error)) {
       throw new Error(error.response?.data?.message || error.message);

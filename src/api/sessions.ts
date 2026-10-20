@@ -1,6 +1,6 @@
 import axios from "axios";
 import { axiosClient } from "./axiosClient";
-import type { Session, CreateSessionRequest } from "../models/session";
+import type { Session, CreateSessionRequest,GetSessionsApi } from "../models/session";
 import { toSession } from "../mappers/session.mapper";
 export async function createSessionApi(
   request: CreateSessionRequest
@@ -10,10 +10,9 @@ export async function createSessionApi(
 
     return response.data;
   } catch (error) {
-    // console.error(error);
-    // throw new Error("Failed to create session");
+
     if (axios.isAxiosError(error)) {
-      // Preserve more error context
+  
       const message =
         error.response?.data?.message ||
         error.message ||
@@ -28,7 +27,7 @@ export async function createSessionApi(
 
 export async function getSessionsApi(): Promise<Session[]> {
   try {
-    const response = await axiosClient.get<Session[]>("/sessions/");
+    const response = await axiosClient.get<GetSessionsApi>("/sessions/");
     console.log(response.data.items);
     return response.data.items.map(toSession);
   } catch (error) {

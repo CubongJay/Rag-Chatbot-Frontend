@@ -18,9 +18,7 @@ export function ChatWindow({ activeSession, messages, isCreatingMessage }: ChatW
         flex: 1,
         display: "flex",
         flexDirection: "column",
-        // p: 2,
-        // overflowY: "auto",
-        // bgcolor: "grey.50",
+  
       }}
     >
         <Box sx={{ p:2, borderBottom: 1, borderColor: "divider"}}>

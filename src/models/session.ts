@@ -12,3 +12,16 @@ export interface CreateSessionRequest {
 }
 
 export interface CreateSessionResponse extends Session {}
+
+export interface PaginationMetaApi {
+    page: number;
+    size: number;
+    total: number;
+    pages: number;
+}
+
+export interface GetSessionsApi{
+  items: Session[];
+  pagination: PaginationMetaApi;
+
+}
